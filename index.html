@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Who Knows Me Better?</title>
+  <style>
+    body {
+    
+  background: url("background.png") no-repeat center center fixed;
+  background-size: cover;
+
+
+      font-family: "Comic Sans MS", sans-serif;
+      text-align: center;
+      background: #ffe6f0;
+      color: #444;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #ff66a3;
+    }
+
+    button {
+      background: #ff99cc;
+      border: none;
+      padding: 10px 20px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff66a3;
+      color: white;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .question {
+      margin: 20px 0;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      border: 2px solid #ff99cc;
+      border-radius: 8px;
+      width: 80%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Welcome screen -->
+  <div id="welcome" class="container">
+    <!-- 🖼️ Put your welcome image here -->
+     <img src="welcome.png.jfif" width="300">
+
+    <!-- Example: <img src="welcome.png" width="300"> -->
+
+    
+    <h1>🐰 Welcome to “Who Knows Me Better?” 🐰</h1>
+    
+    <!-- 🖼️ Replace this button with your Start Game image -->
+     <img src="start.png.png" width="300" alt="Start Button">
+    <!-- Example: <img src="start.png" onclick="startGame()" style="cursor:pointer;"> -->
+    <button onclick="startGame()">💗 Start Game 💗</button>
+  </div>
+
+  <!-- Name input -->
+  <div id="nameScreen" class="container hidden">
+    <h2>Enter your name</h2>
+    <input type="text" id="playerName" placeholder="Your name...">
+    <br><br>
+    <button onclick="startQuiz()">Continue ➡</button>
+  </div>
+
+  <!-- Quiz -->
+  <div id="quiz" class="container hidden">
+    <h2 id="questionText"></h2>
+    <div id="options"></div>
+  </div>
+
+  <!-- Result -->
+  <div id="result" class="container hidden">
+    <!-- 🖼️ You can put a cute "congrats" or "game over" image here -->
+    <!-- Example: <img src="result.png" width="250"> -->
+    <h2 id="finalMessage"></h2>
+    <button onclick="location.reload()">Play Again 🔄</button>
+  </div>
+
+  <script>
+    const questions = [
+      {q:"What’s my favorite color?", a:"Blue", options:["Blue","Red","White","Yellow"]},
+      {q:"When’s my birthday month?", a:"November", options:["January","March","November","July"]},
+      {q:"Do I like cats or dogs more?", a:"Cats", options:["Cats","Dogs","Both","None"]},
+      {q:"What’s my favorite season?", a:"Winter", options:["Spring","Summer","Autumn","Winter"]},
+      {q:"What’s my dream travel destination?", a:"Thailand", options:["Thailand","Japan","France","USA"]},
+      {q:"What’s my favorite drink?", a:"Iced Coffee", options:["Tea","Iced Coffee","Juice","Hot Chocolate"]},
+      {q:"Do I prefer the beach or the mountains?", a:"None", options:["Beach","Mountains","Both","None"]},
+      {q:"What time of day do I like the most?", a:"Morning", options:["Morning","Afternoon","Evening","Night"]},
+      {q:"What’s my favorite hobby?", a:"Journaling", options:["Reading","Journaling","Gaming","Drawing"]},
+      {q:"Am I more introvert or extrovert?", a:"Introvert", options:["Introvert","Extrovert"]}
+    ];
+
+    let current = 0;
+    let score = 0;
+    let playerName = "";
+
+    function startGame() {
+      document.getElementById("welcome").classList.add("hidden");
+      document.getElementById("nameScreen").classList.remove("hidden");
+    }
+
+    function startQuiz() {
+      playerName = document.getElementById("playerName").value || "Player";
+      document.getElementById("nameScreen").classList.add("hidden");
+      document.getElementById("quiz").classList.remove("hidden");
+      showQuestion();
+    }
+
+    function showQuestion() {
+      if (current >= questions.length) {
+        endGame();
+        return;
+      }
+
+      const q = questions[current];
+      document.getElementById("questionText").innerText = q.q;
+      const optionsDiv = document.getElementById("options");
+      optionsDiv.innerHTML = "";
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.onclick = () => {
+          if (opt === q.a) score += 10;
+          current++;
+          showQuestion();
+        };
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function endGame() {
+      document.getElementById("quiz").classList.add("hidden");
+      document.getElementById("result").classList.remove("hidden");
+      document.getElementById("finalMessage").innerText =
+        playerName + ", your score is " + score + "/100 💕";
+    }
+  </script>
+
+</body>
+</html>
